@@ -1,23 +1,24 @@
 import {test,chromium} from '@playwright/test';
+import env from '../env/env.config.js';
 
 
-
-test("orange hrm test case ",async()=>{
+test("Orange hrm test case ",async()=>{
+    test.setTimeout(60 * 2000);
     const browser=await chromium.launch({headless:false});
     const context=await browser.newContext();
     const page=await context.newPage();
 
-    await page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login");
+    await page.goto(env.BASE_URI);
 
-    await page.waitForTimeout(2000);
+ 
 
-    await page.getByPlaceholder("Username").fill("Admiin");
+    await page.getByPlaceholder("Username").fill(env.USERNAME);
 
-    await page.getByPlaceholder("Password").fill("admin123");
-  
+    await page.getByPlaceholder("Password").fill(env.PASSWORD);
+   await page.waitForTimeout(5000);
     await page.locator("//button[text()=' Login ']").click();
 
-    await page.waitForTimeout(5000);
+    await page.waitForTimeout(3000);
 
   
 

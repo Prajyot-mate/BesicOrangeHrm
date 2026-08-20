@@ -1,0 +1,34 @@
+import { chromium, defineConfig, firefox } from "@playwright/test";
+
+export default defineConfig({
+
+    testDir : './tests',
+    use:{
+        headless : false
+    },
+
+    projects:
+    [
+        {
+            name : 'chromium',
+            use:{
+                browserName : 'chromium'
+            }
+        },
+        {
+            name:'firefox',
+            use:
+            {
+                browserName:'firefox'
+            }
+        },
+        {
+            name:'webkit',
+            use:
+            {
+                browserName:'webkit'
+            }
+        }
+    ]
+    
+});

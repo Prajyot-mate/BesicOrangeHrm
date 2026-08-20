@@ -1,12 +1,15 @@
-import {test,chromium} from '@playwright/test';
+import {test} from '@playwright/test';
 import env from '../env/env.config.js';
 
 
-test("Orange hrm test case ",async()=>{
+test("Orange hrm test case ",async({page})=>{
     test.setTimeout(60 * 2000);
-    const browser=await chromium.launch({headless:false});
-    const context=await browser.newContext();
-    const page=await context.newPage();
+    // const browser=await chromium.launch({headless:false});
+
+    // const context=await browser.newContext();
+
+    // const page=await context.newPage();
+    
 
     await page.goto(env.BASE_URI);
 
